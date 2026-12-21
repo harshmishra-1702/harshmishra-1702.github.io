@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { GraduationCap, Trophy, Github, Globe } from 'lucide-react'
+import { GraduationCap, Trophy, Github, Layers } from 'lucide-react'
 
 const stats = [
   {
@@ -22,16 +22,16 @@ const stats = [
   },
   {
     icon: Github,
-    value: '10',
-    label: 'GitHub Projects',
-    sub: 'All AI-powered',
+    value: '13',
+    label: 'Projects',
+    sub: 'Systems, AI & Full-Stack',
     color: 'text-blue-400',
   },
   {
-    icon: Globe,
-    value: '4',
-    label: 'LLM Providers',
-    sub: 'Groq · Gemini · OpenAI · IBM',
+    icon: Layers,
+    value: '5',
+    label: 'Featured Systems',
+    sub: 'Agents, Cloud & Networking',
     color: 'text-emerald-400',
   },
 ]
@@ -60,8 +60,8 @@ export default function AboutSection() {
         >
           <p className="section-label mb-3">About</p>
           <h2 className="text-title font-bold text-foreground">
-            Building the next generation<br />
-            <span className="gradient-text">of AI applications.</span>
+            Engineering software systems<br />
+            <span className="gradient-text">built to run in practice.</span>
           </h2>
         </motion.div>
 
@@ -77,21 +77,24 @@ export default function AboutSection() {
                 I&apos;m a third-year Integrated M.Tech Software Engineering student at{' '}
                 <span className="text-foreground font-medium">VIT University</span>{' '}
                 (CGPA: <span className="text-accent-light font-mono font-semibold">9.61</span>),
-                passionate about Generative AI and how large language models work under the hood.
+                focused on turning ideas into working software systems — from orchestration
+                logic and backend APIs to clean, usable interfaces.
               </p>
               <p>
-                I enjoy building AI-powered applications that solve real problems — from intelligent
-                document systems and voice agents to multimodal nutrition trackers and rural
-                logistics platforms.
+                Most of my engineering work sits at the intersection of{' '}
+                <span className="text-foreground/90">multi-agent AI and RAG architectures</span>,{' '}
+                <span className="text-foreground/90">backend engineering</span>, and{' '}
+                <span className="text-foreground/90">real-time networked systems</span> — including
+                Docker-sandboxed coding agents, state-machine-driven agent workflows,
+                offline-first mobile logistics, and WebRTC/WebSocket file transfer.
               </p>
               <p>
-                I&apos;ve contributed to LLM improvement at{' '}
+                I&apos;ve contributed to LLM evaluation and code auditing at{' '}
                 <span className="text-foreground font-medium">DataAnnotation</span>, participated
                 in national-level hackathons at{' '}
                 <span className="text-foreground font-medium">IIT Kharagpur</span> and{' '}
                 <span className="text-foreground font-medium">NIT Delhi</span>, and won my
-                college&apos;s internal Smart India Hackathon round. I&apos;m always building
-                something new.
+                college&apos;s internal Smart India Hackathon round as part of a team of six.
               </p>
               <p className="text-xs text-muted/60 font-mono mt-6">
                 he/him &middot; VIT University, Tamil Nadu

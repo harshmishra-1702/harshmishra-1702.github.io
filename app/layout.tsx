@@ -15,14 +15,25 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Harsh Mishra — Software Engineering Student & GenAI Enthusiast',
+  title: 'Harsh Mishra — Software Engineering Student & AI Systems Builder',
   description:
-    'Third-year Integrated M.Tech student at VIT University building real-world AI applications — RAG pipelines, voice agents, multimodal systems.',
+    'Integrated M.Tech Software Engineering student at VIT University building AI agent systems, RAG pipelines, backend APIs, and real-time networked applications.',
   authors: [{ name: 'Harsh Mishra' }],
-  keywords: ['Harsh Mishra', 'GenAI', 'LangChain', 'RAG', 'VIT University', 'Portfolio', 'AI Developer'],
+  keywords: [
+    'Harsh Mishra',
+    'Software Engineering',
+    'AI Agents',
+    'Multi-Agent Systems',
+    'LangGraph',
+    'RAG',
+    'FastAPI',
+    'VIT University',
+    'Portfolio',
+  ],
   openGraph: {
-    title: 'Harsh Mishra — GenAI & LLM Enthusiast',
-    description: 'Portfolio of Harsh Mishra — building AI-powered applications.',
+    title: 'Harsh Mishra — Software Engineering & AI Systems',
+    description:
+      'Portfolio of Harsh Mishra — building multi-agent AI systems, RAG pipelines, backend platforms, and real-time applications.',
     type: 'website',
   },
 }

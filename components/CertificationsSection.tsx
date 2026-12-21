@@ -2,7 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { CheckCircle, Clock } from 'lucide-react'
+import { CheckCircle, Clock, Award } from 'lucide-react'
 
 const certifications = [
   {
@@ -10,43 +10,43 @@ const certifications = [
     issuer: 'Coursera / IBM',
     status: 'in-progress' as const,
     progress: '7/10 modules',
-    logo: '🔷',
+    badge: 'IBM',
   },
   {
     name: 'Google AI Essentials',
     issuer: 'Coursera / Google',
     status: 'completed' as const,
-    logo: '🔵',
+    badge: 'G',
   },
   {
     name: 'AWS Solutions Architecture Job Simulation',
     issuer: 'Forage',
     status: 'completed' as const,
-    logo: '🟠',
+    badge: 'AWS',
   },
   {
     name: 'British Airways Data Science Job Simulation',
     issuer: 'Forage',
     status: 'completed' as const,
-    logo: '🔵',
+    badge: 'BA',
   },
   {
     name: 'J.P. Morgan Investment Banking Job Simulation',
     issuer: 'Forage',
     status: 'completed' as const,
-    logo: '⬛',
+    badge: 'JPM',
   },
   {
     name: 'Wildlife Ecology',
     issuer: 'NPTEL',
     status: 'completed' as const,
-    logo: '🟢',
+    badge: 'NP',
   },
   {
     name: 'Education for Sustainable Development',
     issuer: 'NPTEL',
     status: 'completed' as const,
-    logo: '🟢',
+    badge: 'NP',
   },
 ]
 
@@ -81,8 +81,16 @@ export default function CertificationsSection() {
                 cert.status === 'in-progress' ? 'card-featured' : ''
               }`}
             >
-              {/* Logo placeholder */}
-              <div className="text-2xl leading-none shrink-0 mt-0.5">{cert.logo}</div>
+              {/* Issuer mark */}
+              <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0 mt-0.5">
+                {cert.status === 'in-progress' ? (
+                  <Award size={15} className="text-accent-light" />
+                ) : (
+                  <span className="text-[10px] font-mono font-semibold text-accent-light">
+                    {cert.badge}
+                  </span>
+                )}
+              </div>
 
               <div className="flex-1 min-w-0">
                 <h3 className="text-sm font-semibold text-foreground leading-snug mb-1">

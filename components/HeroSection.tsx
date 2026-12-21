@@ -48,7 +48,7 @@ export default function HeroSection() {
           style={{ background: 'radial-gradient(circle, #7c3aed, transparent 70%)' }}
         />
         <div
-          className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full opacity-8 blur-3xl"
+          className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full opacity-[0.08] blur-3xl"
           style={{ background: 'radial-gradient(circle, #4f46e5, transparent 70%)' }}
         />
       </div>
@@ -102,7 +102,7 @@ export default function HeroSection() {
               className="text-lg font-medium text-muted mb-4 tracking-tight"
             >
               Software Engineering Student ·{' '}
-              <span className="text-accent-light font-mono text-base">GenAI & LLM Enthusiast</span>
+              <span className="text-accent-light font-mono text-base">AI Systems & Full-Stack</span>
             </motion.p>
 
             {/* Sub */}
@@ -113,9 +113,9 @@ export default function HeroSection() {
               animate="show"
               className="text-sm text-muted leading-relaxed max-w-md mb-8"
             >
-              Third-year Integrated M.Tech student at VIT University — building
-              real-world AI applications from RAG pipelines and voice agents to
-              multimodal systems.
+              Integrated M.Tech student at VIT University building autonomous AI
+              agents, RAG architectures, backend APIs, and real-time networked
+              applications.
             </motion.p>
 
             {/* CTAs */}
@@ -199,7 +199,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.7, duration: 0.5 }}
-                className="absolute -left-8 top-1/4 card-base px-3 py-2 text-center shadow-2xl"
+                className="absolute -left-2 sm:-left-8 top-1/4 card-base px-3 py-2 text-center shadow-2xl"
               >
                 <div className="text-lg font-bold text-accent-light font-mono">9.61</div>
                 <div className="text-[10px] text-muted">CGPA</div>
@@ -209,9 +209,9 @@ export default function HeroSection() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.9, duration: 0.5 }}
-                className="absolute -right-4 bottom-1/4 card-base px-3 py-2 text-center shadow-2xl"
+                className="absolute -right-2 sm:-right-4 bottom-1/4 card-base px-3 py-2 text-center shadow-2xl"
               >
-                <div className="text-lg font-bold text-accent-light font-mono">10+</div>
+                <div className="text-lg font-bold text-accent-light font-mono">13</div>
                 <div className="text-[10px] text-muted">Projects</div>
               </motion.div>
             </div>

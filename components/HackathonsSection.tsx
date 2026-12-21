@@ -7,9 +7,9 @@ import { Trophy, Zap, Users } from 'lucide-react'
 const hackathons = [
   {
     event: 'SIH Internal College Hackathon',
-    result: '🏆 Winner',
+    result: 'Winner',
     project: 'Krishi Setu',
-    description: 'Offline-first rural logistics platform for B2B milk-run management',
+    description: 'Team of 6 · Offline-first rural logistics platform for B2B milk-run management',
     resultVariant: 'success' as const,
     icon: Trophy,
   },

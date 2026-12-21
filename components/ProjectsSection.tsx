@@ -1,190 +1,319 @@
 'use client'
 
 import { motion, useInView } from 'framer-motion'
-import { useRef, useState } from 'react'
-import { Github, ExternalLink, ChevronDown } from 'lucide-react'
+import { useRef } from 'react'
+import { Github, ExternalLink, Trophy, Cpu, Globe, ArrowUpRight } from 'lucide-react'
 
 interface Project {
   title: string
   type: string
-  tags: string[]
+  highlight: string
   description: string
+  engineeringNote?: string
+  tags: string[]
   github: string
-  badge?: { text: string; variant: 'accent' | 'success' | 'warning' }
+  liveUrl?: string
+  badge?: { text: string; variant: 'accent' | 'success' | 'warning'; icon?: 'trophy' | 'globe' | 'cpu' }
   featured?: boolean
 }
 
 const featuredProjects: Project[] = [
   {
-    title: 'VoiceOps',
-    type: 'Hackathon · IIT Kharagpur DataForge × Pathway × Rime',
-    tags: ['FastAPI', 'LiveKit WebRTC', 'Deepgram STT', 'Rime TTS', 'ChromaDB', 'LangChain', 'Groq', 'Tavily', 'Python'],
+    title: 'Autonomous Coding Agent',
+    type: 'Solo · AI Systems & Sandboxed Execution',
+    highlight: 'Docker sandboxing · LangGraph ReAct',
     description:
-      'A full-duplex voice-native AI copilot for Site Reliability Engineers that listens to incident descriptions and autonomously retrieves relevant runbooks, checks server status, and searches live web context — all through natural conversation. Engineered the complete RAG pipeline with ChromaDB + all-MiniLM-L6-v2 and built a Turn Fencing state machine with monotonic turn-id tracking for real-time mid-utterance interruption with zero double-speaking.',
-    github: 'https://github.com/harshmishra-1702/Voice_Agentic_RAG',
-    badge: { text: '⭐ Top Project', variant: 'accent' },
+      'An autonomous coding agent that takes plain-English software tasks, edits files, executes code inside isolated Docker containers, reads failures, and iterates until the task passes.',
+    engineeringNote:
+      'Built on a LangGraph StateGraph ReAct loop with network-disabled containers (dropped Linux capabilities, memory/CPU/PID limits), 6 file/shell tools, output compaction, retry backoff with Groq-to-Gemini failover, and loop detection.',
+    tags: ['Python', 'LangGraph', 'Docker', 'Groq', 'Google Gemini', 'pytest', 'httpx'],
+    github: 'https://github.com/harshmishra-1702/autonomous-coding-agent',
+    badge: { text: 'Flagship', variant: 'accent', icon: 'cpu' },
     featured: true,
   },
   {
-    title: 'DocuMind AI',
-    type: 'Solo · Full-Stack RAG Engine',
-    tags: ['FastAPI', 'React', 'Vite', 'Tailwind CSS', 'Google Gemini 2.5 Flash', 'PyPDF', 'Python'],
+    title: 'AutoMed — Multi-Agent Clinical Triage System',
+    type: 'Solo · Multi-Agent Orchestration',
+    highlight: 'State-machine coordination · AG2',
     description:
-      'A full-stack intelligent document processing system where users upload multiple PDFs and get AI-synthesized answers with source attribution. Features multi-PDF ingestion with stateful document management, real-time active context panel showing all indexed documents, and session-level conversation memory with Google Gemini 2.5 Flash.',
-    github: 'https://github.com/harshmishra-1702/DocuMind',
+      'A multi-agent orchestration system built with AG2 (AutoGen) and FastAPI where four specialized agents coordinate to structure symptoms, flag warning signs, check medication safety, and retrieve medical literature — designed as an educational triage prototype, not a diagnosis product.',
+    engineeringNote:
+      'Uses a custom speaker-selection state machine instead of free-form LLM routing, multi-model Groq tiers, live OpenFDA (with Indian brand-to-generic resolution) and PubMed lookups, plus inspectable streaming agent traces.',
+    tags: ['Python', 'AG2 (AutoGen)', 'FastAPI', 'Groq', 'OpenFDA API', 'PubMed API', 'JavaScript'],
+    github: 'https://github.com/harshmishra-1702/AutoMed-Multi-Agent-Clinical-Triage-System',
+    liveUrl: 'https://automed-multi-agent-clinical-triage.onrender.com/',
+    badge: { text: 'Live Demo', variant: 'success', icon: 'globe' },
     featured: true,
   },
   {
     title: 'Krishi Setu',
-    type: 'Team Project · SIH Internal Round',
-    tags: ['Flutter', 'Dart', 'FastAPI', 'SQLite', 'OpenStreetMap', 'flutter_tts', 'Riverpod'],
+    type: 'Team of 6 · SIH Internal College Round',
+    highlight: 'Offline-first architecture · HFVRP routing',
     description:
-      'An offline-first mobile & web application for rural commercial drivers managing B2B multi-stop milk-run logistics. Features HFVRP multi-stop routing with interactive map, QR-based digital chain of custody, mathematical ton-km cost splitting, and 6-language regional voice guidance. Full offline resilience with SQLite caching.',
+      'An offline-first mobile and web logistics app for rural commercial drivers managing B2B multi-stop farm-gate milk runs to mandis and bulk buyers.',
+    engineeringNote:
+      'Combines SQLite offline caching with an auto-sync queue, HFVRP multi-stop routing on OpenStreetMap, QR chain-of-custody scanning, 100m Haversine geofence + OTP handover verification, ton-km cost splitting, and 6-language voice guidance.',
+    tags: ['Flutter', 'Dart', 'Riverpod', 'SQLite', 'OpenStreetMap', 'FastAPI', 'flutter_tts'],
     github: 'https://github.com/harshmishra-1702/Krishi_Setu',
-    badge: { text: '🏆 SIH Winner', variant: 'success' },
+    badge: { text: 'SIH Winner', variant: 'success', icon: 'trophy' },
     featured: true,
   },
   {
-    title: 'YT RAG Bot',
-    type: 'Solo · YouTube Q&A Engine',
-    tags: ['Streamlit', 'LangChain LCEL', 'FAISS', 'HuggingFace', 'Groq', 'AssemblyAI', 'yt-dlp'],
+    title: 'CloudConfigOps',
+    type: 'Team of 2 · Configuration & Compliance Platform',
+    highlight: 'Drift detection · Mercurial SCM',
     description:
-      'An end-to-end RAG pipeline that transcribes any YouTube video via AssemblyAI, chunks and embeds the transcript, and enables semantic Q&A over the full video content. Dense retrieval using HuggingFace all-MiniLM-L6-v2 + FAISS with Groq-hosted Llama 3.1 for ultra-low latency inference.',
-    github: 'https://github.com/harshmishra-1702/YT_RAG_BOT',
+      'A full-stack configuration management and compliance platform that routes infrastructure file edits through role-based approval workflows, baseline snapshots, and version-controlled history.',
+    engineeringNote:
+      'Built with FastAPI, async SQLAlchemy, PostgreSQL, and React/TypeScript over Mercurial (hg) SCM — with JWT RBAC, SHA-256 baseline hashing, S3/DynamoDB storage via Boto3, and an AWS Lambda drift-detector script (designed for EventBridge scheduling) that audits EC2 files over SSH.',
+    tags: ['FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Mercurial', 'AWS S3', 'DynamoDB', 'AWS Lambda'],
+    github: 'https://github.com/harshmishra-1702/CloudConfigOps',
     featured: true,
   },
   {
-    title: 'Nutrition AI',
-    type: 'Solo · Multimodal Vision App',
-    tags: ['Flask', 'Groq SDK', 'Llama 4 Scout', 'Python', 'HTML5', 'CSS3', 'JavaScript'],
+    title: 'QuickDrop',
+    type: 'Solo · Real-Time Networking & File Transfer',
+    highlight: 'Real-time WebSockets · WebRTC',
     description:
-      'A multimodal vision AI web app where users upload a photo of their meal and receive detailed calorie estimates, macronutrient breakdowns, and personalized dietary feedback powered by Groq\'s Llama 4 Scout vision model. Dual analysis modes with session-level conversation memory.',
-    github: 'https://github.com/harshmishra-1702/Nutrition_AI',
+      'A cross-device file-sharing and messaging app with a unified chat interface that automatically switches between peer-to-peer WebRTC (Cloud P2P) and local HTTP/WebSocket streaming (Local Turbo).',
+    engineeringNote:
+      'Pairs devices via QR code or 5-digit room code (including terminal ASCII QR on LAN). In local mode, a FastAPI server streams chunked 1 MB file uploads/downloads and broadcasts real-time updates to connected clients over WebSockets.',
+    tags: ['Python', 'FastAPI', 'WebSockets', 'PeerJS', 'WebRTC', 'aiofiles', 'QRCode.js'],
+    github: 'https://github.com/harshmishra-1702/quickdrop',
+    liveUrl: 'https://quickdrop.harshmishra170206.workers.dev/',
+    badge: { text: 'Live Demo', variant: 'success', icon: 'globe' },
     featured: true,
   },
 ]
 
-const otherProjects: Project[] = [
+const additionalProjects: Project[] = [
   {
-    title: 'Autonomous Coding Agent',
-    type: 'Solo · AI Tooling',
-    tags: ['Python', 'LLM', 'Agents', 'LangChain'],
+    title: 'VoiceOps',
+    type: 'Hackathon · IIT Kharagpur DataForge × Pathway × Rime',
+    highlight: 'Turn fencing · Full-duplex WebRTC',
     description:
-      'An autonomous coding assistant capable of taking complex development tasks, executing code, running commands, and iterating based on results.',
-    github: 'https://github.com/harshmishra-1702/autonomous-coding-agent',
+      'Voice-native SRE copilot for hands-busy incident response with ChromaDB runbook RAG and a monotonic turn-fencing state machine for mid-utterance interruption handling.',
+    tags: ['LiveKit WebRTC', 'Deepgram STT', 'Rime TTS', 'ChromaDB', 'FastAPI', 'Groq', 'Python'],
+    github: 'https://github.com/harshmishra-1702/Voice_Agentic_RAG',
   },
   {
-    title: 'CloudConfigOps',
-    type: 'Solo · DevOps',
-    tags: ['Terraform', 'AWS', 'Docker', 'GitHub Actions'],
+    title: 'DocuMind AI',
+    type: 'Solo · Full-Stack RAG Engine',
+    highlight: 'Multi-PDF ingestion · Source attribution',
     description:
-      'Infrastructure-as-code and CI/CD pipelines to streamline cloud deployments and maintain configuration consistency across environments.',
-    github: 'https://github.com/harshmishra-1702/CloudConfigOps',
+      'Multi-document RAG web app supporting PDF uploads, stateful document management in an active context panel, and attributed Q&A via Google Gemini.',
+    tags: ['FastAPI', 'React', 'Vite', 'Tailwind CSS', 'Google Gemini', 'PyPDF'],
+    github: 'https://github.com/harshmishra-1702/DocuMind',
+  },
+  {
+    title: 'YT RAG Bot',
+    type: 'Solo · Semantic Search & Q&A',
+    highlight: 'Retrieval-Augmented Generation',
+    description:
+      'Transcribes YouTube audio via AssemblyAI, chunks and embeds transcripts into FAISS with all-MiniLM-L6-v2, and answers questions with Groq-hosted Llama 3.1.',
+    tags: ['Streamlit', 'LangChain LCEL', 'FAISS', 'HuggingFace', 'Groq', 'AssemblyAI', 'yt-dlp'],
+    github: 'https://github.com/harshmishra-1702/YT_RAG_BOT',
   },
   {
     title: 'TubeMind AI',
     type: 'Solo · Autonomous Agent',
-    tags: ['FastAPI', 'LangChain Agent', 'OpenRouter', 'yt-dlp', 'Python'],
+    highlight: 'Multi-step tool calling',
     description:
-      'Autonomous intent-driven YouTube intelligence agent using LangChain\'s ReAct framework with multi-step tool calling — searches YouTube, fetches transcripts, extracts analytics.',
+      'Intent-driven YouTube intelligence agent using LangChain to search videos, extract timestamped transcripts, retrieve metadata analytics, and download thumbnails.',
+    tags: ['FastAPI', 'LangChain', 'OpenRouter', 'yt-dlp', 'youtube-transcript-api', 'Python'],
     github: 'https://github.com/harshmishra-1702/tube-mind-ai',
+  },
+  {
+    title: 'Nutrition AI',
+    type: 'Solo · Multimodal Vision App',
+    highlight: 'Vision-LLM analysis',
+    description:
+      'Web app analyzing uploaded meal photos with Groq Llama 4 Scout to produce calorie estimates, macronutrient breakdowns, and conversational dietary feedback.',
+    tags: ['Flask', 'Groq SDK', 'Llama 4 Scout', 'Python', 'HTML/CSS/JS'],
+    github: 'https://github.com/harshmishra-1702/Nutrition_AI',
+  },
+  {
+    title: 'LOGIQ — Railway Triage',
+    type: 'Solo · NLP Routing Web App',
+    highlight: 'Entity extraction · Triage',
+    description:
+      'Passenger support routing prototype for Indian Railways that categorizes complaints and extracts structured details such as PNR numbers using Groq.',
+    tags: ['Flask', 'Groq API', 'Python', 'JavaScript'],
+    github: 'https://github.com/harshmishra-1702/LOGIQ_Railway_Triage',
   },
   {
     title: 'AI Storyteller Studio',
     type: 'Solo · Multimodal GenAI',
-    tags: ['Streamlit', 'Groq', 'Llama 3.3-70b', 'edge-tts', 'Pollinations AI'],
+    highlight: 'Neural TTS + image synthesis',
     description:
-      'Converts text prompts into stories with synchronized AI-generated neural audio narration (edge-tts) and companion artwork (Pollinations AI).',
+      'Generates stories from topic prompts with Llama 3.3-70B on Groq, paired with edge-tts neural narration and Pollinations AI companion artwork.',
+    tags: ['Streamlit', 'Groq', 'Llama 3.3-70B', 'edge-tts', 'Pollinations AI'],
     github: 'https://github.com/harshmishra-1702/Storyteller_bot',
-  },
-  {
-    title: 'LOGIQ — Railway Triage',
-    type: 'Solo · NLP Web App',
-    tags: ['Flask', 'Groq API', 'Python', 'NLP', 'JavaScript'],
-    description:
-      'Automates passenger support using intelligent complaint categorization and NLP-based entity extraction (PNR numbers, routes).',
-    github: 'https://github.com/harshmishra-1702/LOGIQ_Railway_Triage',
   },
   {
     title: 'Multimodal AI Image Captioning',
     type: 'Solo · Vision-Language',
-    tags: ['Python', 'Gradio', 'HuggingFace', 'BLIP', 'PyTorch'],
+    highlight: 'BLIP inference UI',
     description:
-      "Salesforce's BLIP vision-language model generates descriptive captions for uploaded images through a Gradio web interface.",
+      'Gradio interface wrapping Salesforce’s BLIP vision-language model via HuggingFace Transformers and PyTorch to caption uploaded images.',
+    tags: ['Python', 'Gradio', 'PyTorch', 'HuggingFace', 'BLIP'],
     github: 'https://github.com/harshmishra-1702/gradio-image-captioning',
-  },
-  {
-    title: 'Smart Joke Bot',
-    type: 'Solo · API Integration',
-    tags: ['Python', 'Gradio', 'REST API', 'JSON', 'dotenv'],
-    description:
-      'REST API polling with efficient JSON payload deserialization and secure credential management via dotenv modules.',
-    github: 'https://github.com/harshmishra-1702/Smart-Joke-Bot',
   },
 ]
 
-function ProjectCard({ project, index, isOther = false }: { project: Project; index: number; isOther?: boolean }) {
+function BadgeIcon({ icon }: { icon?: 'trophy' | 'globe' | 'cpu' }) {
+  if (icon === 'trophy') return <Trophy size={10} />
+  if (icon === 'globe') return <Globe size={10} />
+  if (icon === 'cpu') return <Cpu size={10} />
+  return null
+}
+
+function FeaturedCard({ project, index, spanFull = false }: { project: Project; index: number; spanFull?: boolean }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
-    <motion.div
+    <motion.article
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className={`card-base ${project.featured ? 'card-featured' : ''} p-6 flex flex-col gap-4 group ${isOther ? 'h-full' : ''}`}
+      transition={{ duration: 0.55, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      className={`card-base card-featured p-6 md:p-7 flex flex-col gap-4 group ${
+        spanFull ? 'md:col-span-2' : ''
+      }`}
     >
-      {/* Header */}
-      <div className="flex items-start justify-between gap-3">
+      {/* Top meta row */}
+      <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <h3 className={`font-semibold text-foreground group-hover:text-accent-light transition-colors ${isOther ? 'text-sm' : 'text-base'}`}>
+          <div className="flex items-center gap-2 flex-wrap mb-1.5">
+            <h3 className="text-lg font-semibold text-foreground group-hover:text-accent-light transition-colors">
               {project.title}
             </h3>
             {project.badge && (
               <span className={`badge badge-${project.badge.variant}`}>
+                <BadgeIcon icon={project.badge.icon} />
                 {project.badge.text}
               </span>
             )}
           </div>
-          <p className="text-[11px] text-muted font-mono">{project.type}</p>
+          <div className="flex items-center gap-2 flex-wrap text-[11px] font-mono">
+            <span className="text-muted">{project.type}</span>
+            <span className="text-subtle">·</span>
+            <span className="text-accent-light/90">{project.highlight}</span>
+          </div>
+        </div>
+
+        {/* Action links */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-success bg-success/10 border border-success/25 hover:bg-success/20 transition-all duration-200"
+              aria-label={`Live demo of ${project.title}`}
+            >
+              Demo
+              <ArrowUpRight size={12} />
+            </a>
+          )}
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-muted hover:text-foreground bg-white/[0.03] hover:bg-white/[0.08] border border-border hover:border-border-hover transition-all duration-200"
+            aria-label={`${project.title} on GitHub`}
+          >
+            <Github size={13} />
+            <span className="hidden sm:inline">Code</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Summary + Engineering contribution */}
+      <div className={spanFull ? 'grid md:grid-cols-5 gap-4 items-start' : 'space-y-3 flex-1'}>
+        <p className={`text-sm text-foreground/85 leading-relaxed ${spanFull ? 'md:col-span-2' : ''}`}>
+          {project.description}
+        </p>
+        {project.engineeringNote && (
+          <div
+            className={`pl-3.5 border-l-2 border-accent/40 text-xs text-muted leading-relaxed ${
+              spanFull ? 'md:col-span-3' : ''
+            }`}
+          >
+            <span className="text-foreground/70 font-mono uppercase tracking-wider text-[10px] block mb-1">
+              Engineering Focus
+            </span>
+            {project.engineeringNote}
+          </div>
+        )}
+      </div>
+
+      {/* Tech stack */}
+      <div className="flex flex-wrap gap-1.5 pt-1 mt-auto">
+        {project.tags.map((tag) => (
+          <span key={tag} className="tag">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </motion.article>
+  )
+}
+
+function AdditionalCard({ project, index }: { project: Project; index: number }) {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, margin: '-40px' })
+
+  return (
+    <motion.article
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.45, delay: (index % 2) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+      className="card-base p-4 sm:p-5 flex flex-col gap-2.5 group h-full"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h4 className="text-sm font-semibold text-foreground group-hover:text-accent-light transition-colors truncate">
+            {project.title}
+          </h4>
+          <p className="text-[11px] font-mono text-muted/80 mt-0.5">
+            {project.highlight}
+          </p>
         </div>
         <a
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 p-2 rounded-lg text-muted hover:text-foreground hover:bg-white/8 border border-transparent hover:border-border transition-all duration-200"
+          className="shrink-0 p-1.5 rounded-lg text-muted hover:text-foreground hover:bg-white/[0.08] border border-transparent hover:border-border transition-all duration-200"
           aria-label={`${project.title} on GitHub`}
         >
-          <Github size={15} />
+          <Github size={14} />
         </a>
       </div>
 
-      {/* Description */}
-      <p className={`text-muted leading-relaxed flex-1 ${isOther ? 'text-xs' : 'text-sm'}`}>
+      <p className="text-xs text-muted leading-relaxed flex-1">
         {project.description}
       </p>
 
-      {/* Tags */}
-      <div className="flex flex-wrap gap-1.5 mt-auto">
-        {project.tags.slice(0, isOther ? 4 : project.tags.length).map((tag) => (
-          <span key={tag} className="tag">
+      <div className="flex flex-wrap gap-1.5 pt-1 mt-auto">
+        {project.tags.slice(0, 4).map((tag) => (
+          <span key={tag} className="tag text-[10px]">
             {tag}
           </span>
         ))}
-        {isOther && project.tags.length > 4 && (
-          <span className="tag">+{project.tags.length - 4}</span>
+        {project.tags.length > 4 && (
+          <span className="tag text-[10px]">+{project.tags.length - 4}</span>
         )}
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
 
 export default function ProjectsSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
-  const [showOther, setShowOther] = useState(false)
 
   return (
     <section id="projects" className="section-padding border-t border-border/40">
@@ -194,20 +323,24 @@ export default function ProjectsSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12"
         >
           <div>
             <p className="section-label mb-3">Work</p>
-            <h2 className="text-title font-bold text-foreground">
+            <h2 className="text-title font-bold text-foreground mb-2">
               Featured{' '}
-              <span className="gradient-text">Projects</span>
+              <span className="gradient-text">Systems & Projects</span>
             </h2>
+            <p className="text-sm text-muted max-w-xl">
+              Selected projects highlighting agent orchestration, sandboxing, offline-first
+              mobile engineering, cloud configuration management, and real-time networking.
+            </p>
           </div>
           <a
             href="https://github.com/harshmishra-1702"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors group"
+            className="flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors group shrink-0"
           >
             <Github size={15} />
             View all on GitHub
@@ -215,38 +348,32 @@ export default function ProjectsSection() {
           </a>
         </motion.div>
 
-        {/* Featured 2-col grid */}
-        <div className="grid md:grid-cols-2 gap-4 mb-12">
+        {/* Featured tier: 1 flagship wide card + 2×2 grid */}
+        <div className="grid md:grid-cols-2 gap-4 mb-14">
           {featuredProjects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+            <FeaturedCard
+              key={project.title}
+              project={project}
+              index={i}
+              spanFull={i === 0}
+            />
           ))}
         </div>
 
-        {/* Other projects toggle */}
+        {/* Additional projects tier — visually compact & clearly secondary */}
         <div>
-          <button
-            onClick={() => setShowOther(!showOther)}
-            className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-border text-sm text-muted hover:text-foreground hover:border-border-hover transition-all duration-200 group"
-          >
-            <span>{showOther ? 'Hide' : 'Show'} other projects ({otherProjects.length})</span>
-            <ChevronDown
-              size={15}
-              className={`transition-transform duration-300 ${showOther ? 'rotate-180' : ''}`}
-            />
-          </button>
+          <div className="flex items-center gap-3 mb-5">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-muted font-mono">
+              More Projects · RAG, Agents & Applied AI ({additionalProjects.length})
+            </h3>
+            <div className="flex-1 h-px bg-border" />
+          </div>
 
-          <motion.div
-            initial={false}
-            animate={{ height: showOther ? 'auto' : 0, opacity: showOther ? 1 : 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
-              {otherProjects.map((project, i) => (
-                <ProjectCard key={project.title} project={project} index={i} isOther />
-              ))}
-            </div>
-          </motion.div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {additionalProjects.map((project, i) => (
+              <AdditionalCard key={project.title} project={project} index={i} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

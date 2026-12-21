@@ -51,13 +51,13 @@ export default function ContactSection() {
             <span className="gradient-text">Connect</span>
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            Whether it&apos;s a project, opportunity, or just a chat about AI — I&apos;m always
-            happy to talk.
+            Whether it&apos;s a project, opportunity, or a conversation about software engineering
+            and AI systems — I&apos;m always happy to talk.
           </p>
         </motion.div>
 
         {/* Social links grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl mx-auto mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
           {links.map((link, i) => {
             const Icon = link.icon
             return (
@@ -79,7 +79,7 @@ export default function ContactSection() {
                     {link.label}
                     <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
-                  <div className="text-[11px] text-muted font-mono mt-0.5 truncate max-w-[120px]">
+                  <div className="text-[11px] text-muted font-mono mt-0.5 break-all">
                     {link.sub}
                   </div>
                 </div>
