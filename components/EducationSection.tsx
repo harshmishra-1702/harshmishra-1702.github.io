@@ -10,7 +10,7 @@ const education = [
     location: 'Tamil Nadu, India',
     degree: 'Integrated M.Tech — Software Engineering',
     year: '2024 – 2029 (Expected)',
-    detail: 'CGPA: 9.61',
+    detail: 'CGPA: 9.64',
     current: true,
   },
   {

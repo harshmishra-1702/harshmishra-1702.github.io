@@ -8,7 +8,7 @@ import { GraduationCap, Trophy, Github, Layers } from 'lucide-react'
 const stats = [
   {
     icon: GraduationCap,
-    value: '9.61',
+    value: '9.64',
     label: 'CGPA',
     sub: 'VIT University',
     color: 'text-violet-400',
@@ -76,7 +76,7 @@ export default function AboutSection() {
               <p>
                 I&apos;m a third-year Integrated M.Tech Software Engineering student at{' '}
                 <span className="text-foreground font-medium">VIT University</span>{' '}
-                (CGPA: <span className="text-accent-light font-mono font-semibold">9.61</span>),
+                (CGPA: <span className="text-accent-light font-mono font-semibold">9.64</span>),
                 focused on turning ideas into working software systems — from orchestration
                 logic and backend APIs to clean, usable interfaces.
               </p>

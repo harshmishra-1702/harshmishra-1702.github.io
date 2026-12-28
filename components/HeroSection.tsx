@@ -201,7 +201,7 @@ export default function HeroSection() {
                 transition={{ delay: 0.7, duration: 0.5 }}
                 className="absolute -left-2 sm:-left-8 top-1/4 card-base px-3 py-2 text-center shadow-2xl"
               >
-                <div className="text-lg font-bold text-accent-light font-mono">9.61</div>
+                <div className="text-lg font-bold text-accent-light font-mono">9.64</div>
                 <div className="text-[10px] text-muted">CGPA</div>
               </motion.div>
 
