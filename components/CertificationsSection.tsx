@@ -9,7 +9,7 @@ const certifications = [
     name: 'IBM RAG & Agentic AI Professional Certificate',
     issuer: 'Coursera / IBM',
     status: 'in-progress' as const,
-    progress: '7/10 modules',
+    progress: '8/10 courses completed',
     badge: 'IBM',
   },
   {
@@ -112,7 +112,7 @@ export default function CertificationsSection() {
                     <div className="w-full h-1 bg-border rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
-                        animate={isInView ? { width: '70%' } : {}}
+                        animate={isInView ? { width: '80%' } : {}}
                         transition={{ delay: 0.5, duration: 0.8, ease: 'easeOut' }}
                         className="h-full bg-gradient-to-r from-accent to-accent-light rounded-full"
                       />

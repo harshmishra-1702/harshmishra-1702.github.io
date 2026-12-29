@@ -131,7 +131,7 @@ export default function HeroSection() {
                 <ArrowDown size={15} className="opacity-70" />
               </a>
               <a
-                href="/Harsh_Mishra_Resume (1).pdf"
+                href="/Harsh_Mishra_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-secondary"

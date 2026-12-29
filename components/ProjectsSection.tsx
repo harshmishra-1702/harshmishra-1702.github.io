@@ -25,7 +25,7 @@ const featuredProjects: Project[] = [
     description:
       'An autonomous coding agent that takes plain-English software tasks, edits files, executes code inside isolated Docker containers, reads failures, and iterates until the task passes.',
     engineeringNote:
-      'Built on a LangGraph StateGraph ReAct loop with network-disabled containers (dropped Linux capabilities, memory/CPU/PID limits), 6 file/shell tools, output compaction, retry backoff with Groq-to-Gemini failover, and loop detection.',
+      'Built on a LangGraph StateGraph ReAct loop with network-disabled containers (dropped Linux capabilities, memory/CPU/PID limits), 6 file/shell tools, output compaction, retry backoff with Groq-to-Gemini failover, and loop detection. Evaluated at 30/30 on a 10-task suite (3 runs/task) and 14/15 on 5 held-out tasks.',
     tags: ['Python', 'LangGraph', 'Docker', 'Groq', 'Google Gemini', 'pytest', 'httpx'],
     github: 'https://github.com/harshmishra-1702/autonomous-coding-agent',
     badge: { text: 'Flagship', variant: 'accent', icon: 'cpu' },
@@ -89,10 +89,10 @@ const featuredProjects: Project[] = [
 const additionalProjects: Project[] = [
   {
     title: 'VoiceOps',
-    type: 'Hackathon · IIT Kharagpur DataForge × Pathway × Rime',
+    type: 'Team Project · Main AI Orchestrator · IIT Kharagpur DataForge × Pathway × Rime',
     highlight: 'Turn fencing · Full-duplex WebRTC',
     description:
-      'Voice-native SRE copilot for hands-busy incident response with ChromaDB runbook RAG and a monotonic turn-fencing state machine for mid-utterance interruption handling.',
+      'Main AI Orchestrator for a voice-native SRE copilot: built the backend data flow for real-time voice, ChromaDB runbook RAG, and tool calling, plus Turn Fencing (monotonic turn IDs, async cancellation) to block stale or overlapping replies.',
     tags: ['LiveKit WebRTC', 'Deepgram STT', 'Rime TTS', 'ChromaDB', 'FastAPI', 'Groq', 'Python'],
     github: 'https://github.com/harshmishra-1702/Voice_Agentic_RAG',
   },

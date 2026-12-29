@@ -97,7 +97,7 @@ export default function AboutSection() {
                 college&apos;s internal Smart India Hackathon round as part of a team of six.
               </p>
               <p className="text-xs text-muted/60 font-mono mt-6">
-                he/him &middot; VIT University, Tamil Nadu
+                he/him &middot; VIT University, Tamil Nadu &middot; Languages: English &amp; Hindi (fluent), French (basic)
               </p>
             </div>
           </motion.div>

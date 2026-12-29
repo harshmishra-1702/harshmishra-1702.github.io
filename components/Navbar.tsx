@@ -95,7 +95,7 @@ export default function Navbar() {
             {/* CTA + mobile toggle */}
             <div className="flex items-center gap-3">
               <a
-                href="/Harsh_Mishra_Resume (1).pdf"
+                href="/Harsh_Mishra_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden md:flex btn-primary py-2 px-4 text-sm"
@@ -137,7 +137,7 @@ export default function Navbar() {
               ))}
               <div className="pt-2 border-t border-border mt-2">
                 <a
-                  href="/Harsh_Mishra_Resume (1).pdf"
+                  href="/Harsh_Mishra_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary w-full justify-center text-sm"

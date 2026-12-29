@@ -9,7 +9,7 @@ const education = [
     school: 'VIT University',
     location: 'Tamil Nadu, India',
     degree: 'Integrated M.Tech — Software Engineering',
-    year: '2024 – 2029 (Expected)',
+    year: 'Jul 2024 – Jul 2029 (Expected)',
     detail: 'CGPA: 9.64',
     current: true,
   },
